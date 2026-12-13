@@ -20,6 +20,9 @@ sample_movies_dataframe = pl.read_csv(source="./data/sample_movies.csv")
 
 class transform_catalog:
     def __init__(self, movies_dataframe=sample_movies_dataframe):
+
+        if not isinstance(movies_dataframe, pl.DataFrame):
+            movies_dataframe = pl.DataFrame(movies_dataframe)
         
         try:
             self.movies_dataframe = movies_dataframe.select(require_movie_schema.keys())
@@ -334,3 +337,4 @@ def test():
 
 if __name__ == "__main__":
     test()
+
