@@ -110,7 +110,7 @@ class Movie:
 
     def to_dict(self) -> dict:
         return {
-            "ID": self.id,
+            "id": self.id,
             "title": self.title,
             "year": self.year,
             "genres": self.genres,
@@ -134,7 +134,7 @@ class MovieStorage:
     """Simple OOP storage class to load, validate, and save Movie objects."""
 
     COLUMNS = [
-        "ID",
+        "id",
         "title",
         "year",
         "genres",
@@ -162,7 +162,6 @@ class MovieStorage:
         try:
             f = open(self.filepath, mode="r", encoding="utf-8-sig", newline="")
             reader = csv.DictReader(f)
-            next(reader)
             for row_num, row in enumerate(reader, start=1):
                 try:
                     movie = Movie(
@@ -198,46 +197,50 @@ class MovieStorage:
         return movies
       
 
-    def save(self, movies: list[Movie]) -> None:
+    def save(self, movies) -> None:
+
         f = None
         try:
             f = open(self.filepath, mode="w", encoding="utf-8-sig", newline="")
+
+            print(movies)
             writer = csv.DictWriter(f, fieldnames=self.COLUMNS)
             writer.writeheader()
             for idx, movie in enumerate(movies, start=1):
-                if movie.validate():
-                    writer.writerow(
+
+                print("ID ", idx)
+                print("Movie", movie)
+                writer.writerow(
                         {
-                            "id" : movie.id,
-                            "title": movie.title.strip(),
-                            "year": movie.year,
-                            "genres": movie.genres.strip(),
-                            "runtime": movie.runtime,
-                            "director": movie.director.strip(),
-                            "vote_average": movie.vote_average,
-                            "vote_count": movie.vote_count,
-                            "imdb_rating": movie.imdb_rating,
-                            "imdb_votes": movie.imdb_votes,
-                            "description": movie.description.strip(),
-                            "original_language": movie.original_language.strip(),
-                            "budget": movie.budget,
-                            "box_office": movie.box_office,
-                            "certification_us": movie.certification_us.strip(),
-                            "imdb_id": movie.imdb_id.strip(),
-                            "poster_path": movie.poster_path.strip(),
+                            "id" : idx,
+                            "title": movie.get("title").strip(),
+                            "year": movie.get("year"),
+                            "genres": movie.get("genres").strip(),
+                            "runtime": movie.get("runtime"),
+                            "director": movie.get("director").strip(),
+                            "vote_average": movie.get("vote_average"),
+                            "vote_count": movie.get("vote_count"),
+                            "imdb_rating": movie.get("imdb_rating"),
+                            "imdb_votes": movie.get("imdb_votes"),
+                            "description": movie.get("description").strip(),
+                            "original_language": movie.get("original_language"),
+                            "budget": movie.get("budget"),
+                            "box_office": movie.get("box_office"),
+                            "certification_us": movie.get("certification_us"),
+                            "imdb_id": movie.get("imdb_id"),
+                            "poster_path": movie.get("poster_path"),
                         }
                     )
-                else:
-                    print(f"Skipped invalid movie at index {idx} on save: {movie.title}")
         except Exception as e:
             print("Error saving CSV:", e)
         finally:
             if f is not None:
                 f.close()
 
+if __name__ == "__main__":
 # this will be moved to main.py after combining code
-storage = MovieStorage("movies.csv")
-movies = storage.load()
+    storage = MovieStorage("/data/samplemovies.csv")
+    movies = storage.load()
 # movie_dicts = [m.to_dict() for m in movies]
 # print(movie_dicts)
 

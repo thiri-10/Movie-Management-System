@@ -213,12 +213,7 @@ class transform_catalog:
         return sorted_movies_dataframe
 
 
-def test():
-
-    # Create movies_catalog object
-    movies_catalog = transform_catalog(movies_dataframe=sample_movies_dataframe)
-    print(sample_movies_dataframe)
-
+def test(movies_catalog):
 
     print("ADD MOVIE")
     # Add Movie
@@ -336,5 +331,9 @@ def test():
     print(found)
 
 if __name__ == "__main__":
-    test()
+    # Create movies_catalog object
+    movies_catalog = transform_catalog(movies_dataframe=sample_movies_dataframe)
+    print(sample_movies_dataframe)
+
+    test(movies_catalog)
 
