@@ -7,7 +7,9 @@ authors = [
     { name = "githarhub", email = "179049148+githarhub@users.noreply.github.com" }
 ]
 requires-python = ">=3.15"
-dependencies = []
+dependencies = [
+    "polars>=2.2.0",
+]
 
 [project.scripts]
 movie-management-system = "movie_management_system:main"
