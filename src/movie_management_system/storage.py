@@ -8,21 +8,21 @@ class Movie:
         self,
         id: int,
         title: str,
-        year: int,
-        genres: str,
-        runtime: int,
-        director: str,
-        vote_average: float,
-        vote_count: int,
-        imdb_rating: float,
-        imdb_votes: int,
-        description: str,
-        original_language: str,
-        budget: int,
-        box_office: int,
-        certification_us: str,
-        imdb_id: str,
-        poster_path: str,
+        year: int | None = None,
+        genres: str = "",
+        runtime: int | None = None,
+        director: str = "",
+        vote_average: float | None = None,
+        vote_count: int | None = None,
+        imdb_rating: float| None = None,
+        imdb_votes: int| None = None,
+        description: str = "",
+        original_language: str ="",
+        budget: int | None = None,
+        box_office: int| None = None,
+        certification_us: str = "",
+        imdb_id: str ="",
+        poster_path: str = "",
     ) -> None:
         self.id = id
         self.title = title
@@ -196,6 +196,7 @@ class MovieStorage:
             if f is not None:
                 f.close()
         return movies
+      
 
     def save(self, movies: list[Movie]) -> None:
         f = None
@@ -207,6 +208,7 @@ class MovieStorage:
                 if movie.validate():
                     writer.writerow(
                         {
+                            "id" : movie.id,
                             "title": movie.title.strip(),
                             "year": movie.year,
                             "genres": movie.genres.strip(),
@@ -236,7 +238,7 @@ class MovieStorage:
 # this will be moved to main.py after combining code
 storage = MovieStorage("movies.csv")
 movies = storage.load()
-movie_dicts = [m.to_dict() for m in movies]
+# movie_dicts = [m.to_dict() for m in movies]
 # print(movie_dicts)
 
 
