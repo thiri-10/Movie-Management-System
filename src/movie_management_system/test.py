@@ -1,12 +1,12 @@
-import movie_management_system.storage as s
 import movie_management_system.catalog as c
+import movie_management_system.storage as s
 
 storage = s.MovieStorage("./data/sample_movies.csv")
 
 movies = storage.load()
-movie_dicts = [m.to_dict() for m in movies]
 
-catalog = c.transform_catalog(movies_dataframe=movie_dicts)
+catalog = c.transform_catalog(movies_dataframe=movies)
+
 
 def test(movies_catalog):
 
@@ -22,7 +22,20 @@ def test(movies_catalog):
     description = input("Enter movie description: ")
     budget = int(input("Enter movie budget: "))
     box_office = int(input("Enter movie box office: "))
-    found = movies_catalog.add_movie(movie={'title': title, 'year': year, 'genres': genres, 'runtime': runtime, 'director': director, 'vote_average': vote_average, 'vote_count': vote_count, 'description': description, 'budget': budget, 'box_office': box_office})
+    found = movies_catalog.add_movie(
+        movie={
+            "title": title,
+            "year": year,
+            "genres": genres,
+            "runtime": runtime,
+            "director": director,
+            "vote_average": vote_average,
+            "vote_count": vote_count,
+            "description": description,
+            "budget": budget,
+            "box_office": box_office,
+        }
+    )
     print(found)
 
     print("##" * 30)
@@ -50,7 +63,21 @@ def test(movies_catalog):
     description = input("Enter movie description: ")
     budget = int(input("Enter movie budget: "))
     box_office = int(input("Enter movie box office: "))
-    found = movies_catalog.edit_movie(movie={'id':id, 'title': title, 'year': year, 'genres': genres, 'runtime': runtime, 'director': director, 'vote_average': vote_average, 'vote_count': vote_count, 'description': description, 'budget': budget, 'box_office': box_office})
+    found = movies_catalog.edit_movie(
+        movie={
+            "id": id,
+            "title": title,
+            "year": year,
+            "genres": genres,
+            "runtime": runtime,
+            "director": director,
+            "vote_average": vote_average,
+            "vote_count": vote_count,
+            "description": description,
+            "budget": budget,
+            "box_office": box_office,
+        }
+    )
     print(found)
 
     # Save
@@ -59,9 +86,5 @@ def test(movies_catalog):
     print("SAVED")
     print("##" * 30)
 
+
 test(catalog)
-
-
-
-
-

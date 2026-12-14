@@ -12,23 +12,21 @@ require_movie_schema = pl.Schema(
         "vote_count": pl.Int64,
         "description": pl.String,
         "budget": pl.Int64,
-        "box_office": pl.Int64
-    })
-
-sample_movies_dataframe = pl.read_csv(source="./data/sample_movies.csv")
+        "box_office": pl.Int64,
+    }
+)
 
 
 class transform_catalog:
-    def __init__(self, movies_dataframe=sample_movies_dataframe):
+    def __init__(self, movies_dataframe):
 
-        if not isinstance(movies_dataframe, pl.DataFrame):
-            movies_dataframe = pl.DataFrame(movies_dataframe)
-        
+        movies_dataframe = pl.DataFrame(movies_dataframe)
+
         try:
             self.movies_dataframe = movies_dataframe.select(require_movie_schema.keys())
 
         except pl.exceptions.ColumnNotFoundError:
-           raise ValueError("Column not found")
+            raise ValueError("Column not found")
 
     def add_movie(self, movie):
         max_id = self.movies_dataframe["id"].max()
@@ -38,15 +36,13 @@ class transform_catalog:
         if new_row.drop_nulls().is_empty():
             raise ValueError("Movie fields cannot be null")
 
-
         self.movies_dataframe = pl.concat([self.movies_dataframe, new_row])
 
         return self.movies_dataframe
 
-
     def edit_movie(self, movie):
 
-        updated_row = pl.DataFrame(data=movie,  schema=require_movie_schema)
+        updated_row = pl.DataFrame(data=movie, schema=require_movie_schema)
 
         if updated_row.drop_nulls().is_empty():
             raise ValueError("Movie fields cannot be null")
@@ -68,12 +64,14 @@ class transform_catalog:
         else:
             self.movies_dataframe = removed_movies_dataframe
             return removed_movies_dataframe
-    
+
     def save(self):
         return self.movies_dataframe.to_dicts()
 
     def search_by_id(self, id):
-        id_match_movies_dataframe = self.movies_dataframe.filter(pl.col(name="id") == id)
+        id_match_movies_dataframe = self.movies_dataframe.filter(
+            pl.col(name="id") == id
+        )
         if id_match_movies_dataframe.is_empty():
             raise ValueError("Movie not found")
         else:
@@ -90,7 +88,6 @@ class transform_catalog:
             raise ValueError("Movie not found")
         else:
             return title_match_movies_dataframe
-
 
     def sort_by_id(self, descending="aes"):
 
@@ -116,13 +113,13 @@ class transform_catalog:
         else:
             raise ValueError("Invalid descending value. Please use 'AES' or 'DES'.")
 
-        sorted_movies_dataframe= self.movies_dataframe.sort(
+        sorted_movies_dataframe = self.movies_dataframe.sort(
             by="title", descending=descending
         )
 
         return sorted_movies_dataframe
 
-    def sort_by_year(self, descending = "aes"):
+    def sort_by_year(self, descending="aes"):
 
         if descending.lower() == "aes":
             descending = False
@@ -136,8 +133,8 @@ class transform_catalog:
         )
 
         return sorted_movies_dataframe
-    
-    def sort_by_box_office(self, descending = "aes"):
+
+    def sort_by_box_office(self, descending="aes"):
 
         if descending.lower() == "aes":
             descending = False
@@ -151,8 +148,8 @@ class transform_catalog:
         )
 
         return sorted_movies_dataframe
-    
-    def sort_by_budget(self, descending = "aes"):
+
+    def sort_by_budget(self, descending="aes"):
 
         if descending.lower() == "aes":
             descending = False
@@ -166,8 +163,8 @@ class transform_catalog:
         )
 
         return sorted_movies_dataframe
-    
-    def sort_by_runtime(self, descending = "aes"):
+
+    def sort_by_runtime(self, descending="aes"):
 
         if descending.lower() == "aes":
             descending = False
@@ -181,8 +178,8 @@ class transform_catalog:
         )
 
         return sorted_movies_dataframe
-    
-    def sort_by_vote_average(self, descending = "aes"):
+
+    def sort_by_vote_average(self, descending="aes"):
 
         if descending.lower() == "aes":
             descending = False
@@ -196,8 +193,8 @@ class transform_catalog:
         )
 
         return sorted_movies_dataframe
-    
-    def sort_by_vote_count(self, descending = "aes"):
+
+    def sort_by_vote_count(self, descending="aes"):
 
         if descending.lower() == "aes":
             descending = False
@@ -227,7 +224,20 @@ def test(movies_catalog):
     description = input("Enter movie description: ")
     budget = int(input("Enter movie budget: "))
     box_office = int(input("Enter movie box office: "))
-    found = movies_catalog.add_movie(movie={'title': title, 'year': year, 'genres': genres, 'runtime': runtime, 'director': director, 'vote_average': vote_average, 'vote_count': vote_count, 'description': description, 'budget': budget, 'box_office': box_office})
+    found = movies_catalog.add_movie(
+        movie={
+            "title": title,
+            "year": year,
+            "genres": genres,
+            "runtime": runtime,
+            "director": director,
+            "vote_average": vote_average,
+            "vote_count": vote_count,
+            "description": description,
+            "budget": budget,
+            "box_office": box_office,
+        }
+    )
     print(found)
 
     print("##" * 30)
@@ -255,7 +265,21 @@ def test(movies_catalog):
     description = input("Enter movie description: ")
     budget = int(input("Enter movie budget: "))
     box_office = int(input("Enter movie box office: "))
-    found = movies_catalog.edit_movie(movie={'id':id, 'title': title, 'year': year, 'genres': genres, 'runtime': runtime, 'director': director, 'vote_average': vote_average, 'vote_count': vote_count, 'description': description, 'budget': budget, 'box_office': box_office})
+    found = movies_catalog.edit_movie(
+        movie={
+            "id": id,
+            "title": title,
+            "year": year,
+            "genres": genres,
+            "runtime": runtime,
+            "director": director,
+            "vote_average": vote_average,
+            "vote_count": vote_count,
+            "description": description,
+            "budget": budget,
+            "box_office": box_office,
+        }
+    )
     print(found)
 
     print("##" * 30)
@@ -329,11 +353,3 @@ def test(movies_catalog):
     vote_count = input("Sort by Vote Count (AES/DES): ")
     found = movies_catalog.sort_by_vote_count(descending=vote_count)
     print(found)
-
-if __name__ == "__main__":
-    # Create movies_catalog object
-    movies_catalog = transform_catalog(movies_dataframe=sample_movies_dataframe)
-    print(sample_movies_dataframe)
-
-    test(movies_catalog)
-
