@@ -1,7 +1,7 @@
-import movie_management_system.catalog as c
+'''import movie_management_system.catalog as c
 import movie_management_system.storage as s
 
-storage = s.MovieStorage("./data/sample_movies.csv")
+storage = s.MovieStorage("./data/movies.csv")
 
 movies = storage.load()
 
@@ -84,7 +84,4 @@ def test(movies_catalog):
     storage.save(movies_catalog.save())
     print("##" * 30)
     print("SAVED")
-    print("##" * 30)
-
-
-test(catalog)
+    print("##" * 30)'''

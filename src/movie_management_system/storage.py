@@ -228,12 +228,12 @@ class MovieStorage:
 
     def save(self, movies) -> None:
         with open(self.filepath, mode="w", encoding="utf-8-sig", newline="") as f:
-            print(movies)
+            # print(movies)
             writer = csv.DictWriter(f, fieldnames=self.COLUMNS)
             writer.writeheader()
             for idx, movie in enumerate(movies, start=1):
-                print("ID ", idx)
-                print("Movie", movie)
+                # print("ID ", idx)
+                # print("Movie", movie)
                 writer.writerow(
                     {
                         "id": idx,
@@ -257,10 +257,10 @@ class MovieStorage:
                 )
 
 
-if __name__ == "__main__":
-    # this will be moved to main.py after combining code
-    storage = MovieStorage("/data/samplemovies.csv")
-    movies = storage.load()
+# if __name__ == "__main__":
+# this will be moved to main.py after combining code
+# storage = MovieStorage("/data/samplemovies.csv")
+# movies = storage.load()
 # movie_dicts = [m.to_dict() for m in movies]
 # print(movie_dicts)
 
