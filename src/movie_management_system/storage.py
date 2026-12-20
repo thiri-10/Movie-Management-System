@@ -227,7 +227,7 @@ class MovieStorage:
         return movies
 
     def save(self, movies) -> None:
-        with open(self.filepath, mode="w", encoding="utf-8-sig", newline="") as f:
+        with open("./data/updated_movies.csv", mode="w", encoding="utf-8-sig", newline="") as f:
             # print(movies)
             writer = csv.DictWriter(f, fieldnames=self.COLUMNS)
             writer.writeheader()
