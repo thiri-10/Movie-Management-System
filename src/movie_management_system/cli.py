@@ -64,20 +64,30 @@ class MovieCLI:
     def _ask_float(self, prompt):
         while True:
             try:
-                return float(input(prompt).strip())
+                value = float(input(prompt).strip())
+                if 0 <= value <= 10:
+                    return value
+                self.console.print("[red]Please enter a number between 0 and 10.[/red]")
             except ValueError:
                 self.console.print("[red]Please enter a valid number.[/red]")
 
+    def _ask_text(self, prompt):
+        while True:
+            value = input(prompt).strip()
+            if value:
+                return value
+            self.console.print("[red]This field cannot be empty.[/red]")
+
     def _ask_movie_fields(self):
         return {
-            "title": input("Title: ").strip(),
+            "title": self._ask_text("Title: "),
             "year": self._ask_int("Year: "),
-            "genres": input("Genres:").strip(),
+            "genres": self._ask_text("Genres:"),
             "runtime": self._ask_int("Runtime (mins): "),
-            "director": input("Director: ").strip(),
+            "director": self._ask_text("Director: "),
             "vote_average": self._ask_float("Vote Average (0-10): "),
             "vote_count": self._ask_int("Vote Count: "),
-            "description": input("Description: ").strip(),
+            "description": self._ask_text("Description: "),
             "budget": self._ask_int("Budget: "),
             "box_office": self._ask_int("Box Office: "),
         }
