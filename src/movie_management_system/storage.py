@@ -193,68 +193,75 @@ class MovieStorage:
 
     def load(self) -> list[dict]:
         movies: list[dict] = []
-        with open(self.filepath, mode="r", encoding="utf-8-sig", newline="") as f:
-            reader = csv.DictReader(f)
-            for row_num, row in enumerate(reader, start=1):
-                try:
-                    movie = Movie(
-                        id=row_num,
-                        title=(row.get("title") or "").strip(),
-                        year=int((row.get("year") or "").strip()),
-                        genres=(row.get("genres") or "").strip(),
-                        runtime=int((row.get("runtime") or "").strip()),
-                        director=(row.get("director") or "").strip(),
-                        vote_average=float((row.get("vote_average") or "").strip()),
-                        vote_count=int((row.get("vote_count") or "").strip()),
-                        # imdb_rating=float((row.get("imdb_rating") or "").strip()),
-                        # imdb_votes=int((row.get("imdb_votes") or "").strip()),
-                        description=(row.get("description") or "").strip(),
-                        # original_language=(row.get("original_language") or "").strip(),
-                        budget=int(float((row.get("budget") or "0").strip())),
-                        box_office=int(float((row.get("box_office") or "0").strip())),
-                        # certification_us=(row.get("certification_us") or "").strip(),
-                        # imdb_id=(row.get("imdb_id") or "").strip(),
-                        # poster_path=(row.get("poster_path") or "").strip(),
-                    )
-                    if movie.validate():
-                        movies.append(movie.to_dict())
-                    else:
-                        print(
-                            f"Skipped invalid movie at row {row_num}: {row.get('title')}"
+        try:
+            with open(self.filepath, mode="r", encoding="utf-8-sig", newline="") as f:
+                reader = csv.DictReader(f)
+                for row_num, row in enumerate(reader, start=1):
+                    try:
+                        movie = Movie(
+                            id=row_num,
+                            title=(row.get("title") or "").strip(),
+                            year=int((row.get("year") or "").strip()),
+                            genres=(row.get("genres") or "").strip(),
+                            runtime=int((row.get("runtime") or "").strip()),
+                            director=(row.get("director") or "").strip(),
+                            vote_average=float((row.get("vote_average") or "").strip()),
+                            vote_count=int((row.get("vote_count") or "").strip()),
+                            # imdb_rating=float((row.get("imdb_rating") or "").strip()),
+                            # imdb_votes=int((row.get("imdb_votes") or "").strip()),
+                            description=(row.get("description") or "").strip(),
+                            # original_language=(row.get("original_language") or "").strip(),
+                            budget=int(float((row.get("budget") or "0").strip())),
+                            box_office=int(float((row.get("box_office") or "0").strip())),
+                            # certification_us=(row.get("certification_us") or "").strip(),
+                            # imdb_id=(row.get("imdb_id") or "").strip(),
+                            # poster_path=(row.get("poster_path") or "").strip(),
                         )
-                except (ValueError, TypeError) as e:
-                    print(f"Error reading row {row_num}: {e}")
+                        if movie.validate():
+                            movies.append(movie.to_dict())
+                        else:
+                            print(
+                                f"Skipped invalid movie at row {row_num}: {row.get('title')}"
+                            )
+                    except (ValueError, TypeError) as e:
+                        print(f"Error reading row {row_num}: {e}")
+        except FileNotFoundError:
+            print(f"Error: File not found: {self.filepath}")
+            return []
         return movies
 
     def save(self, movies) -> None:
-        with open("./data/updated_movies.csv", mode="w", encoding="utf-8-sig", newline="") as f:
-            # print(movies)
-            writer = csv.DictWriter(f, fieldnames=self.COLUMNS)
-            writer.writeheader()
-            for idx, movie in enumerate(movies, start=1):
-                # print("ID ", idx)
-                # print("Movie", movie)
-                writer.writerow(
-                    {
-                        "id": idx,
-                        "title": movie.get("title").strip(),
-                        "year": movie.get("year"),
-                        "genres": movie.get("genres").strip(),
-                        "runtime": movie.get("runtime"),
-                        "director": movie.get("director").strip(),
-                        "vote_average": movie.get("vote_average"),
-                        "vote_count": movie.get("vote_count"),
-                        "imdb_rating": movie.get("imdb_rating"),
-                        "imdb_votes": movie.get("imdb_votes"),
-                        "description": movie.get("description").strip(),
-                        "original_language": movie.get("original_language"),
-                        "budget": movie.get("budget"),
-                        "box_office": movie.get("box_office"),
-                        "certification_us": movie.get("certification_us"),
-                        "imdb_id": movie.get("imdb_id"),
-                        "poster_path": movie.get("poster_path"),
-                    }
-                )
+        try:
+            with open("./data/updated_movies.csv", mode="w", encoding="utf-8-sig", newline="") as f:
+                # print(movies)
+                writer = csv.DictWriter(f, fieldnames=self.COLUMNS)
+                writer.writeheader()
+                for idx, movie in enumerate(movies, start=1):
+                    # print("ID ", idx)
+                    # print("Movie", movie)
+                    writer.writerow(
+                        {
+                            "id": idx,
+                            "title": movie.get("title").strip(),
+                            "year": movie.get("year"),
+                            "genres": movie.get("genres").strip(),
+                            "runtime": movie.get("runtime"),
+                            "director": movie.get("director").strip(),
+                            "vote_average": movie.get("vote_average"),
+                            "vote_count": movie.get("vote_count"),
+                            "imdb_rating": movie.get("imdb_rating"),
+                            "imdb_votes": movie.get("imdb_votes"),
+                            "description": movie.get("description").strip(),
+                            "original_language": movie.get("original_language"),
+                            "budget": movie.get("budget"),
+                            "box_office": movie.get("box_office"),
+                            "certification_us": movie.get("certification_us"),
+                            "imdb_id": movie.get("imdb_id"),
+                            "poster_path": movie.get("poster_path"),
+                        }
+                    )
+        except FileNotFoundError:
+            print("Error: File not found: ./data/updated_movies.csv")
 
 
 # if __name__ == "__main__":

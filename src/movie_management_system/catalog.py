@@ -21,6 +21,9 @@ class transform_catalog:
     def __init__(self, movies_dataframe):
 
         movies_dataframe = pl.DataFrame(movies_dataframe)
+        if movies_dataframe.is_empty() and movies_dataframe.width == 0:
+            self.movies_dataframe = pl.DataFrame(schema=require_movie_schema)
+            return
 
         try:
             self.movies_dataframe = movies_dataframe.select(require_movie_schema.keys())

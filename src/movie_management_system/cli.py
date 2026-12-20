@@ -54,18 +54,32 @@ class MovieCLI:
         if len(movies) > 15:
             self.console.print("[dim]Showing first 15 movies. [/dim]")
 
+    def _ask_int(self, prompt):
+        while True:
+            try:
+                return int(input(prompt).strip())
+            except ValueError:
+                self.console.print("[red]Please enter a valid integer.[/red]")
+
+    def _ask_float(self, prompt):
+        while True:
+            try:
+                return float(input(prompt).strip())
+            except ValueError:
+                self.console.print("[red]Please enter a valid number.[/red]")
+
     def _ask_movie_fields(self):
         return {
             "title": input("Title: ").strip(),
-            "year": int(input("Year: ").strip()),
+            "year": self._ask_int("Year: "),
             "genres": input("Genres:").strip(),
-            "runtime": int(input("Runtime (mins): ").strip()),
+            "runtime": self._ask_int("Runtime (mins): "),
             "director": input("Director: ").strip(),
-            "vote_average": float(input("Vote Average (0-10): ").strip()),
-            "vote_count": int(input("Vote Count: ").strip()),
+            "vote_average": self._ask_float("Vote Average (0-10): "),
+            "vote_count": self._ask_int("Vote Count: "),
             "description": input("Description: ").strip(),
-            "budget": int(input("Budget: ").strip()),
-            "box_office": int(input("Box Office: ").strip()),
+            "budget": self._ask_int("Budget: "),
+            "box_office": self._ask_int("Box Office: "),
         }
 
     def add_movie(self):
@@ -79,7 +93,7 @@ class MovieCLI:
 
     def edit_movie(self):
         try:
-            movie_id = int(input("Movie ID to edit: ").strip())
+            movie_id = self._ask_int("Movie ID to edit: ")
             movie = self._ask_movie_fields()
             movie["id"] = movie_id
             self.catalog.edit_movie(movie)
@@ -90,7 +104,7 @@ class MovieCLI:
 
     def remove_movie(self):
         try:
-            movie_id = int(input("Movie ID to remove: ").strip())
+            movie_id = self._ask_int("Movie ID to remove: ")
             self.catalog.remove_movie(movie_id)
             self._save_to_disk()
             self.console.print(f"[green]Removed movie ID {movie_id}! [/green]")
@@ -101,7 +115,7 @@ class MovieCLI:
         mode = input("Search by [1] Title or [2] ID: ").strip()
         try:
             if mode == "2":
-                movie_id = int(input("Enter ID: ").strip())
+                movie_id = self._ask_int("Enter ID: ")
                 results = self.catalog.search_by_id(movie_id)
             else:
                 title = input("Enter title: ").strip()
